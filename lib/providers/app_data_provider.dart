@@ -123,6 +123,28 @@ class AppDataProvider extends ChangeNotifier {
     return null;
   }
 
+  /// Seluruh penjoki aktif dari katalog.
+  List<Joki> get jokis => _jokis.where((joki) => joki.isActive).toList();
+
+  /// Jasa aktif milik satu penjoki, untuk halaman profil penjoki
+  /// dan bagian "jasa lain" pada halaman detail (tahap 10).
+  List<Service> servicesByJoki(String jokiId) {
+    return _services
+        .where((service) => service.isActive && service.jokiId == jokiId)
+        .toList();
+  }
+
+  /// Mengubah daftar id spesialisasi menjadi objek spesialisasinya,
+  /// misalnya untuk chip pada detail jasa dan profil penjoki.
+  List<Specialization> specializationsOf(List<String> specializationIds) {
+    return _specializations
+        .where(
+          (specialization) =>
+              specializationIds.contains(specialization.specializationId),
+        )
+        .toList();
+  }
+
   /// Persiapan saat aplikasi dibuka: baca pengaturan dan favorit dari
   /// penyimpanan lokal, lalu muat katalog dari API.
   Future<void> initialize() async {

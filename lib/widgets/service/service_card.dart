@@ -10,6 +10,15 @@ class ServiceCard extends StatelessWidget {
   final bool isGrid;
   final bool isFavorite;
   final VoidCallback? onFavoritePressed;
+
+  /// Dipanggil saat nama penjoki ditekan; membuka profil penjoki.
+  final VoidCallback? onSellerPressed;
+
+  /// Ketuk dua kali pada kartu, misalnya untuk favorit (W6).
+  final VoidCallback? onDoubleTap;
+
+  /// Tekan lama pada kartu, misalnya pratinjau ringkas (W6).
+  final VoidCallback? onLongPress;
   final VoidCallback onTap;
 
   const ServiceCard({
@@ -20,6 +29,9 @@ class ServiceCard extends StatelessWidget {
     required this.isGrid,
     this.isFavorite = false,
     this.onFavoritePressed,
+    this.onSellerPressed,
+    this.onDoubleTap,
+    this.onLongPress,
     required this.onTap,
   });
 
@@ -34,27 +46,31 @@ class ServiceCard extends StatelessWidget {
   }
 
   Widget _buildImage({required double width, required double height}) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: service.imageUrl.isEmpty
-          ? _imagePlaceholder()
-          : Image.network(
-              service.imageUrl,
-              fit: BoxFit.cover,
-              loadingBuilder: (context, child, progress) {
-                if (progress == null) return child;
+    // Hero (W6): gambar yang sama terbang ke halaman detail.
+    return Hero(
+      tag: 'service-image-${service.serviceId}',
+      child: SizedBox(
+        width: width,
+        height: height,
+        child: service.imageUrl.isEmpty
+            ? _imagePlaceholder()
+            : Image.network(
+                service.imageUrl,
+                fit: BoxFit.cover,
+                loadingBuilder: (context, child, progress) {
+                  if (progress == null) return child;
 
-                return Container(
-                  color: AppColors.background,
-                  alignment: Alignment.center,
-                  child: const CircularProgressIndicator(strokeWidth: 2),
-                );
-              },
-              errorBuilder: (context, error, stackTrace) {
-                return _imagePlaceholder();
-              },
-            ),
+                  return Container(
+                    color: AppColors.background,
+                    alignment: Alignment.center,
+                    child: const CircularProgressIndicator(strokeWidth: 2),
+                  );
+                },
+                errorBuilder: (context, error, stackTrace) {
+                  return _imagePlaceholder();
+                },
+              ),
+      ),
     );
   }
 
@@ -96,12 +112,22 @@ class ServiceCard extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 onPressed: onFavoritePressed,
-                icon: Icon(
-                  isFavorite
-                      ? Icons.favorite_rounded
-                      : Icons.favorite_border_rounded,
-                  size: 20,
-                  color: isFavorite ? AppColors.error : AppColors.textSecondary,
+                // Animasi selain Hero (W6): ikon hati membesar sesaat
+                // setiap status favorit berubah.
+                icon: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  transitionBuilder: (child, animation) =>
+                      ScaleTransition(scale: animation, child: child),
+                  child: Icon(
+                    isFavorite
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    key: ValueKey(isFavorite),
+                    size: 20,
+                    color: isFavorite
+                        ? AppColors.error
+                        : AppColors.textSecondary,
+                  ),
                 ),
               ),
           ],
@@ -137,13 +163,21 @@ class ServiceCard extends StatelessWidget {
             ),
             const Spacer(),
             Flexible(
-              child: Text(
-                seller,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: AppColors.textSecondary,
+              child: GestureDetector(
+                onTap: onSellerPressed,
+                child: Text(
+                  seller,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: onSellerPressed == null
+                        ? AppColors.textSecondary
+                        : AppColors.primary,
+                    fontWeight: onSellerPressed == null
+                        ? FontWeight.normal
+                        : FontWeight.w600,
+                  ),
                 ),
               ),
             ),
@@ -166,6 +200,8 @@ class ServiceCard extends StatelessWidget {
       ),
       child: InkWell(
         onTap: onTap,
+        onDoubleTap: onDoubleTap,
+        onLongPress: onLongPress,
         child: isGrid
             ? Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
