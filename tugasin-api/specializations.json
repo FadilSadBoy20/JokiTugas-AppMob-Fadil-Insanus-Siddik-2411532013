@@ -1,0 +1,72 @@
+[
+  {
+    "specializationId": "python",
+    "name": "Python",
+    "categoryId": "programming",
+    "description": "Pemrograman dan otomasi dengan Python.",
+    "isActive": true
+  },
+  {
+    "specializationId": "flutter",
+    "name": "Flutter",
+    "categoryId": "programming",
+    "description": "Pengembangan aplikasi mobile dengan Flutter.",
+    "isActive": true
+  },
+  {
+    "specializationId": "mathematics-tutoring",
+    "name": "Bimbingan Matematika",
+    "categoryId": "mathematics",
+    "description": "Pendampingan konsep dan soal matematika.",
+    "isActive": true
+  },
+  {
+    "specializationId": "statistics-analysis",
+    "name": "Analisis Statistika",
+    "categoryId": "statistics",
+    "description": "Analisis data dan interpretasi hasil statistika.",
+    "isActive": true
+  },
+  {
+    "specializationId": "data-visualization",
+    "name": "Visualisasi Data",
+    "categoryId": "data-science",
+    "description": "Dashboard dan visualisasi data.",
+    "isActive": true
+  },
+  {
+    "specializationId": "ui-ux",
+    "name": "UI/UX",
+    "categoryId": "design",
+    "description": "Perancangan antarmuka dan pengalaman pengguna.",
+    "isActive": true
+  },
+  {
+    "specializationId": "figma",
+    "name": "Figma",
+    "categoryId": "design",
+    "description": "Desain antarmuka menggunakan Figma.",
+    "isActive": true
+  },
+  {
+    "specializationId": "powerpoint",
+    "name": "PowerPoint",
+    "categoryId": "presentation",
+    "description": "Desain slide presentasi PowerPoint.",
+    "isActive": true
+  },
+  {
+    "specializationId": "academic-writing",
+    "name": "Penulisan Akademik",
+    "categoryId": "writing",
+    "description": "Penulisan dan penyuntingan karya akademik.",
+    "isActive": true
+  },
+  {
+    "specializationId": "english-translation",
+    "name": "Penerjemahan Inggris",
+    "categoryId": "foreign-language",
+    "description": "Penerjemahan Indonesia-Inggris dan sebaliknya.",
+    "isActive": true
+  }
+]

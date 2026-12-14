@@ -1,4 +1,3 @@
-
 class Specialization {
   final String specializationId;
   final String name;
@@ -16,8 +15,7 @@ class Specialization {
 
   factory Specialization.fromJson(Map<String, dynamic> json) {
     return Specialization(
-      specializationId:
-          json['specializationId']?.toString() ?? '',
+      specializationId: json['specializationId']?.toString() ?? '',
       name: json['name']?.toString() ?? '',
       categoryId: json['categoryId']?.toString() ?? '',
       description: json['description']?.toString() ?? '',

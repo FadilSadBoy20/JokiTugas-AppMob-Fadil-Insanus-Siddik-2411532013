@@ -1,0 +1,96 @@
+[
+  {
+    "jokiId": "joki_001",
+    "fullName": "Andi Developer",
+    "username": "andidev",
+    "bio": "Spesialis pengembangan aplikasi mobile dan Python.",
+    "photoUrl": "",
+    "specializationIds": [
+      "python",
+      "flutter"
+    ],
+    "ratingAverage": 4.9,
+    "ratingCount": 25,
+    "completedOrders": 30,
+    "isActive": true,
+    "joinedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "jokiId": "joki_002",
+    "fullName": "Siti Creative",
+    "username": "siticreative",
+    "bio": "Spesialis desain presentasi dan visual.",
+    "photoUrl": "",
+    "specializationIds": [
+      "powerpoint"
+    ],
+    "ratingAverage": 4.8,
+    "ratingCount": 18,
+    "completedOrders": 22,
+    "isActive": true,
+    "joinedAt": "2026-01-05T00:00:00Z"
+  },
+  {
+    "jokiId": "joki_003",
+    "fullName": "Rizky Design",
+    "username": "rizkydesign",
+    "bio": "Spesialis UI/UX dan desain aplikasi.",
+    "photoUrl": "",
+    "specializationIds": [
+      "ui-ux",
+      "figma"
+    ],
+    "ratingAverage": 4.9,
+    "ratingCount": 20,
+    "completedOrders": 25,
+    "isActive": true,
+    "joinedAt": "2026-01-10T00:00:00Z"
+  },
+  {
+    "jokiId": "joki_004",
+    "fullName": "Dina Writer",
+    "username": "dinawriter",
+    "bio": "Spesialis penulisan dan penyuntingan akademik.",
+    "photoUrl": "",
+    "specializationIds": [
+      "academic-writing",
+      "english-translation"
+    ],
+    "ratingAverage": 4.7,
+    "ratingCount": 15,
+    "completedOrders": 19,
+    "isActive": true,
+    "joinedAt": "2026-01-15T00:00:00Z"
+  },
+  {
+    "jokiId": "joki_005",
+    "fullName": "Bima Data",
+    "username": "bimadata",
+    "bio": "Spesialis statistika, visualisasi, dan analisis data.",
+    "photoUrl": "",
+    "specializationIds": [
+      "statistics-analysis",
+      "data-visualization"
+    ],
+    "ratingAverage": 4.8,
+    "ratingCount": 21,
+    "completedOrders": 24,
+    "isActive": true,
+    "joinedAt": "2026-01-20T00:00:00Z"
+  },
+  {
+    "jokiId": "joki_006",
+    "fullName": "Nadia Math",
+    "username": "nadiamath",
+    "bio": "Pendamping belajar matematika tingkat sekolah dan kuliah.",
+    "photoUrl": "",
+    "specializationIds": [
+      "mathematics-tutoring"
+    ],
+    "ratingAverage": 4.9,
+    "ratingCount": 17,
+    "completedOrders": 20,
+    "isActive": true,
+    "joinedAt": "2026-01-25T00:00:00Z"
+  }
+]

@@ -1,17 +1,20 @@
+import 'package:material_ui/material_ui.dart';
 
-import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/constants/app_routes.dart';
+import '../../providers/app_data_provider.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Halaman profil membaca state bersama yang sama dengan katalog,
+    // sehingga jumlah favorit selalu mengikuti perubahan di katalog.
+    final favoriteCount = context.watch<AppDataProvider>().favoriteCount;
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profil Saya'),
-      ),
+      appBar: AppBar(title: const Text('Profil Saya')),
 
       body: Center(
         child: Padding(
@@ -21,19 +24,15 @@ class ProfilePage extends StatelessWidget {
             children: [
               const CircleAvatar(
                 radius: 48,
-                child: Icon(
-                  Icons.person,
-                  size: 48,
-                ),
+                child: Icon(Icons.person, size: 48),
               ),
 
               const SizedBox(height: 16),
 
               Text(
                 'Nama Pengguna',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: Theme.of(context).textTheme.titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 6),
@@ -54,10 +53,12 @@ class ProfilePage extends StatelessWidget {
                 trailing: Icon(Icons.chevron_right),
               ),
 
-              const ListTile(
-                leading: Icon(Icons.favorite_outline),
-                title: Text('Jasa Favorit'),
-                trailing: Icon(Icons.chevron_right),
+              ListTile(
+                leading: const Icon(Icons.favorite_outline),
+                title: const Text('Jasa Favorit'),
+                subtitle: Text('$favoriteCount jasa tersimpan'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.pushNamed(context, AppRoutes.favorites),
               ),
 
               const SizedBox(height: 24),
@@ -77,10 +78,7 @@ class ProfilePage extends StatelessWidget {
 
               TextButton.icon(
                 onPressed: () {
-                  Navigator.pushReplacementNamed(
-                    context,
-                    AppRoutes.login,
-                  );
+                  Navigator.pushReplacementNamed(context, AppRoutes.login);
                 },
                 icon: const Icon(Icons.logout),
                 label: const Text('Keluar'),

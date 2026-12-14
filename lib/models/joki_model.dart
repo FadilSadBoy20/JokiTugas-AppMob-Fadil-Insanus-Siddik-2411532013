@@ -1,4 +1,3 @@
-
 class Joki {
   final String jokiId;
   final String fullName;
@@ -33,16 +32,12 @@ class Joki {
       username: json['username']?.toString() ?? '',
       bio: json['bio']?.toString() ?? '',
       photoUrl: json['photoUrl']?.toString() ?? '',
-      specializationIds:
-          (json['specializationIds'] as List<dynamic>? ?? [])
-              .map((item) => item.toString())
-              .toList(),
-      ratingAverage:
-          (json['ratingAverage'] as num?)?.toDouble() ?? 0.0,
-      ratingCount:
-          (json['ratingCount'] as num?)?.toInt() ?? 0,
-      completedOrders:
-          (json['completedOrders'] as num?)?.toInt() ?? 0,
+      specializationIds: (json['specializationIds'] as List<dynamic>? ?? [])
+          .map((item) => item.toString())
+          .toList(),
+      ratingAverage: (json['ratingAverage'] as num?)?.toDouble() ?? 0.0,
+      ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
+      completedOrders: (json['completedOrders'] as num?)?.toInt() ?? 0,
       isActive: json['isActive'] as bool? ?? false,
       joinedAt: json['joinedAt']?.toString() ?? '',
     );

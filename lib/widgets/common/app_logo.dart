@@ -1,13 +1,9 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppLogo extends StatelessWidget {
   final double size;
 
-  const AppLogo({
-    super.key,
-    this.size = 100,
-  });
+  const AppLogo({super.key, this.size = 100});
 
   @override
   Widget build(BuildContext context) {

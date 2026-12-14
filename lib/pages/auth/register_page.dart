@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_routes.dart';
 import '../../widgets/common/app_logo.dart';
@@ -10,27 +9,21 @@ class RegisterPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Buat Akun'),
-      ),
+      appBar: AppBar(title: const Text('Buat Akun')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Center(
-                child: AppLogo(size: 80),
-              ),
+              const Center(child: AppLogo(size: 80)),
 
               const SizedBox(height: 24),
 
               Text(
                 'Bergabung dengan Tugasin',
                 textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineSmall
+                style: Theme.of(context).textTheme.headlineSmall
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
 
@@ -83,14 +76,8 @@ class RegisterPage extends StatelessWidget {
                   ),
                 ),
                 items: const [
-                  DropdownMenuItem(
-                    value: 'customer',
-                    child: Text('Pelanggan'),
-                  ),
-                  DropdownMenuItem(
-                    value: 'joki',
-                    child: Text('Penjoki'),
-                  ),
+                  DropdownMenuItem(value: 'customer', child: Text('Pelanggan')),
+                  DropdownMenuItem(value: 'joki', child: Text('Penjoki')),
                 ],
                 onChanged: (value) {},
               ),
@@ -101,10 +88,7 @@ class RegisterPage extends StatelessWidget {
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.pushReplacementNamed(
-                      context,
-                      AppRoutes.login,
-                    );
+                    Navigator.pushReplacementNamed(context, AppRoutes.login);
                   },
                   child: const Text('Daftar Sekarang'),
                 ),
@@ -115,9 +99,7 @@ class RegisterPage extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Flexible(
-                    child: Text('Sudah punya akun?'),
-                  ),
+                  const Flexible(child: Text('Sudah punya akun?')),
                   TextButton(
                     onPressed: () {
                       Navigator.pop(context);

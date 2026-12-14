@@ -1,5 +1,4 @@
-
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class JokiDashboardPage extends StatelessWidget {
   const JokiDashboardPage({super.key});
@@ -24,16 +23,13 @@ class JokiDashboardPage extends StatelessWidget {
           children: [
             Text(
               'Halo, Penjoki!',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 8),
 
-            const Text(
-              'Kelola layanan dan pesananmu di sini.',
-            ),
+            const Text('Kelola layanan dan pesananmu di sini.'),
 
             const SizedBox(height: 24),
 
@@ -63,9 +59,8 @@ class JokiDashboardPage extends StatelessWidget {
 
             Text(
               'Kelola Layanan',
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.titleLarge
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 12),
@@ -74,9 +69,7 @@ class JokiDashboardPage extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.add_circle_outline),
                 title: const Text('Tambah Jasa'),
-                subtitle: const Text(
-                  'Buat layanan baru untuk pelanggan',
-                ),
+                subtitle: const Text('Buat layanan baru untuk pelanggan'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {},
               ),
@@ -86,9 +79,7 @@ class JokiDashboardPage extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.edit_note),
                 title: const Text('Kelola Jasa'),
-                subtitle: const Text(
-                  'Ubah atau hapus layanan',
-                ),
+                subtitle: const Text('Ubah atau hapus layanan'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {},
               ),
@@ -98,9 +89,7 @@ class JokiDashboardPage extends StatelessWidget {
               child: ListTile(
                 leading: const Icon(Icons.receipt_long_outlined),
                 title: const Text('Pesanan Masuk'),
-                subtitle: const Text(
-                  'Lihat pesanan dari pelanggan',
-                ),
+                subtitle: const Text('Lihat pesanan dari pelanggan'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {},
               ),
@@ -148,9 +137,8 @@ class _StatCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               value,
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+              style: Theme.of(context).textTheme.headlineMedium
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 4),
             Text(title),

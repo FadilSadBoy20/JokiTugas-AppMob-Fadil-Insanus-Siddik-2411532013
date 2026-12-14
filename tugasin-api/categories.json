@@ -1,0 +1,58 @@
+[
+  {
+    "categoryId": "programming",
+    "name": "Pemrograman",
+    "description": "Layanan pemrograman dan pengembangan aplikasi.",
+    "icon": "code",
+    "isActive": true
+  },
+  {
+    "categoryId": "mathematics",
+    "name": "Matematika",
+    "description": "Layanan bantuan dan bimbingan matematika.",
+    "icon": "calculate",
+    "isActive": true
+  },
+  {
+    "categoryId": "statistics",
+    "name": "Statistika",
+    "description": "Layanan analisis dan pengolahan data statistika.",
+    "icon": "analytics",
+    "isActive": true
+  },
+  {
+    "categoryId": "data-science",
+    "name": "Data Science",
+    "description": "Layanan pengolahan, visualisasi, dan analisis data.",
+    "icon": "database",
+    "isActive": true
+  },
+  {
+    "categoryId": "design",
+    "name": "Desain",
+    "description": "Layanan desain grafis dan UI/UX.",
+    "icon": "palette",
+    "isActive": true
+  },
+  {
+    "categoryId": "presentation",
+    "name": "Presentasi",
+    "description": "Layanan pembuatan dan perbaikan presentasi.",
+    "icon": "slideshow",
+    "isActive": true
+  },
+  {
+    "categoryId": "writing",
+    "name": "Penulisan",
+    "description": "Layanan penulisan dan penyuntingan akademik.",
+    "icon": "edit",
+    "isActive": true
+  },
+  {
+    "categoryId": "foreign-language",
+    "name": "Bahasa Asing",
+    "description": "Layanan penerjemahan dan penulisan bahasa asing.",
+    "icon": "language",
+    "isActive": true
+  }
+]

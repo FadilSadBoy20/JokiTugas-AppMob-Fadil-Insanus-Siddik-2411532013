@@ -1,4 +1,3 @@
-
 class Service {
   final String serviceId;
   final String jokiId;
@@ -43,21 +42,16 @@ class Service {
       title: json['title']?.toString() ?? '',
       description: json['description']?.toString() ?? '',
       categoryId: json['categoryId']?.toString() ?? '',
-      specializationIds:
-          (json['specializationIds'] as List<dynamic>? ?? [])
-              .map((item) => item.toString())
-              .toList(),
+      specializationIds: (json['specializationIds'] as List<dynamic>? ?? [])
+          .map((item) => item.toString())
+          .toList(),
       price: (json['price'] as num?)?.toInt() ?? 0,
       priceType: json['priceType']?.toString() ?? '',
-      estimatedDays:
-          (json['estimatedDays'] as num?)?.toInt() ?? 0,
+      estimatedDays: (json['estimatedDays'] as num?)?.toInt() ?? 0,
       imageUrl: json['imageUrl']?.toString() ?? '',
-      ratingAverage:
-          (json['ratingAverage'] as num?)?.toDouble() ?? 0.0,
-      ratingCount:
-          (json['ratingCount'] as num?)?.toInt() ?? 0,
-      orderCount:
-          (json['orderCount'] as num?)?.toInt() ?? 0,
+      ratingAverage: (json['ratingAverage'] as num?)?.toDouble() ?? 0.0,
+      ratingCount: (json['ratingCount'] as num?)?.toInt() ?? 0,
+      orderCount: (json['orderCount'] as num?)?.toInt() ?? 0,
       isActive: json['isActive'] as bool? ?? false,
       createdAt: json['createdAt']?.toString() ?? '',
       updatedAt: json['updatedAt']?.toString() ?? '',

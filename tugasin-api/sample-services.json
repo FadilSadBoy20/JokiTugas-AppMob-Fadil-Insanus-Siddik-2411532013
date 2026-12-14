@@ -1,0 +1,183 @@
+[
+  {
+    "serviceId": "srv_001",
+    "jokiId": "joki_001",
+    "title": "Jasa Pembuatan Aplikasi Mobile",
+    "description": "Pengembangan aplikasi mobile Flutter dari perancangan antarmuka sampai aplikasi siap diuji.",
+    "categoryId": "programming",
+    "specializationIds": [
+      "flutter"
+    ],
+    "price": 50000,
+    "priceType": "starting_from",
+    "estimatedDays": 5,
+    "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800",
+    "ratingAverage": 4.9,
+    "ratingCount": 25,
+    "orderCount": 30,
+    "isActive": true,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_002",
+    "jokiId": "joki_002",
+    "title": "Jasa Desain Presentasi PowerPoint",
+    "description": "Desain slide presentasi yang rapi, konsisten, dan mudah dipahami audiens.",
+    "categoryId": "presentation",
+    "specializationIds": [
+      "powerpoint"
+    ],
+    "price": 25000,
+    "priceType": "starting_from",
+    "estimatedDays": 2,
+    "imageUrl": "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800",
+    "ratingAverage": 4.8,
+    "ratingCount": 18,
+    "orderCount": 22,
+    "isActive": true,
+    "createdAt": "2026-01-05T00:00:00Z",
+    "updatedAt": "2026-01-05T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_003",
+    "jokiId": "joki_003",
+    "title": "Jasa Desain UI/UX Aplikasi",
+    "description": "Perancangan wireframe dan tampilan aplikasi dengan Figma.",
+    "categoryId": "design",
+    "specializationIds": [
+      "ui-ux",
+      "figma"
+    ],
+    "price": 40000,
+    "priceType": "starting_from",
+    "estimatedDays": 3,
+    "imageUrl": "https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=800",
+    "ratingAverage": 4.9,
+    "ratingCount": 20,
+    "orderCount": 25,
+    "isActive": true,
+    "createdAt": "2026-01-10T00:00:00Z",
+    "updatedAt": "2026-01-10T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_004",
+    "jokiId": "joki_004",
+    "title": "Jasa Penulisan Artikel Ilmiah",
+    "description": "Pendampingan struktur, penulisan, dan penyuntingan artikel ilmiah.",
+    "categoryId": "writing",
+    "specializationIds": [
+      "academic-writing"
+    ],
+    "price": 30000,
+    "priceType": "starting_from",
+    "estimatedDays": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800",
+    "ratingAverage": 4.7,
+    "ratingCount": 15,
+    "orderCount": 19,
+    "isActive": true,
+    "createdAt": "2026-01-15T00:00:00Z",
+    "updatedAt": "2026-01-15T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_005",
+    "jokiId": "joki_001",
+    "title": "Jasa Pemrograman Python",
+    "description": "Pembuatan program Python, pengolahan file, dan otomasi tugas pemrograman.",
+    "categoryId": "programming",
+    "specializationIds": [
+      "python"
+    ],
+    "price": 35000,
+    "priceType": "starting_from",
+    "estimatedDays": 3,
+    "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800",
+    "ratingAverage": 4.8,
+    "ratingCount": 19,
+    "orderCount": 23,
+    "isActive": true,
+    "createdAt": "2026-02-01T00:00:00Z",
+    "updatedAt": "2026-02-01T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_006",
+    "jokiId": "joki_005",
+    "title": "Jasa Analisis Data Statistika",
+    "description": "Pengolahan data, uji statistik, dan interpretasi hasil dalam laporan.",
+    "categoryId": "statistics",
+    "specializationIds": [
+      "statistics-analysis"
+    ],
+    "price": 45000,
+    "priceType": "starting_from",
+    "estimatedDays": 4,
+    "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800",
+    "ratingAverage": 4.8,
+    "ratingCount": 21,
+    "orderCount": 24,
+    "isActive": true,
+    "createdAt": "2026-02-03T00:00:00Z",
+    "updatedAt": "2026-02-03T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_007",
+    "jokiId": "joki_005",
+    "title": "Jasa Visualisasi dan Dashboard Data",
+    "description": "Pembuatan grafik dan dashboard untuk menyajikan data secara jelas.",
+    "categoryId": "data-science",
+    "specializationIds": [
+      "data-visualization"
+    ],
+    "price": 40000,
+    "priceType": "starting_from",
+    "estimatedDays": 3,
+    "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800",
+    "ratingAverage": 4.7,
+    "ratingCount": 14,
+    "orderCount": 16,
+    "isActive": true,
+    "createdAt": "2026-02-05T00:00:00Z",
+    "updatedAt": "2026-02-05T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_008",
+    "jokiId": "joki_006",
+    "title": "Bimbingan Matematika Online",
+    "description": "Pendampingan memahami konsep dan menyelesaikan soal matematika langkah demi langkah.",
+    "categoryId": "mathematics",
+    "specializationIds": [
+      "mathematics-tutoring"
+    ],
+    "price": 20000,
+    "priceType": "starting_from",
+    "estimatedDays": 1,
+    "imageUrl": "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800",
+    "ratingAverage": 4.9,
+    "ratingCount": 17,
+    "orderCount": 20,
+    "isActive": true,
+    "createdAt": "2026-02-07T00:00:00Z",
+    "updatedAt": "2026-02-07T00:00:00Z"
+  },
+  {
+    "serviceId": "srv_009",
+    "jokiId": "joki_004",
+    "title": "Jasa Penerjemahan Bahasa Inggris",
+    "description": "Penerjemahan dokumen akademik Indonesia-Inggris dan Inggris-Indonesia.",
+    "categoryId": "foreign-language",
+    "specializationIds": [
+      "english-translation"
+    ],
+    "price": 25000,
+    "priceType": "starting_from",
+    "estimatedDays": 2,
+    "imageUrl": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800",
+    "ratingAverage": 4.8,
+    "ratingCount": 12,
+    "orderCount": 14,
+    "isActive": true,
+    "createdAt": "2026-02-09T00:00:00Z",
+    "updatedAt": "2026-02-09T00:00:00Z"
+  }
+]

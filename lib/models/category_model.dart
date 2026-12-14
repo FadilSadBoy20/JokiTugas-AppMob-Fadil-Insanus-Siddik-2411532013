@@ -1,4 +1,3 @@
-
 class Category {
   final String categoryId;
   final String name;
