@@ -7,6 +7,7 @@ import '../../models/service_model.dart';
 import '../../providers/app_data_provider.dart';
 import '../../widgets/service/service_card.dart';
 import 'detail_page.dart';
+import 'joki_profile_page.dart';
 
 /// Halaman katalog jasa.
 ///
@@ -33,6 +34,59 @@ class _HomePageState extends State<HomePage> {
           joki: provider.jokiById(service.jokiId),
         ),
       ),
+    );
+  }
+
+  void _openJokiProfile(Service service) {
+    final joki = context.read<AppDataProvider>().jokiById(service.jokiId);
+    if (joki == null) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => JokiProfilePage(joki: joki)),
+    );
+  }
+
+  void _showQuickPreview(Service service) {
+    final provider = context.read<AppDataProvider>();
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: Text(service.title),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${provider.categoryName(service.categoryId)} • '
+                '${provider.jokiById(service.jokiId)?.fullName ?? 'Penjoki'}',
+                style: const TextStyle(color: AppColors.textSecondary),
+              ),
+              const SizedBox(height: 12),
+              Text(service.description),
+              const SizedBox(height: 12),
+              Text(
+                'Rating ${service.ratingAverage.toStringAsFixed(1)} '
+                '(${service.ratingCount} ulasan) • '
+                'estimasi ${service.estimatedDays} hari',
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Tutup'),
+            ),
+            FilledButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                _openDetail(service);
+              },
+              child: const Text('Lihat Detail'),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -166,6 +220,12 @@ class _HomePageState extends State<HomePage> {
       isFavorite: provider.isFavorite(service.serviceId),
       onFavoritePressed: () =>
           context.read<AppDataProvider>().toggleFavorite(service.serviceId),
+      onSellerPressed: () => _openJokiProfile(service),
+      // Gesture selain tap (W6): ketuk dua kali untuk favorit,
+      // tekan lama untuk pratinjau ringkas.
+      onDoubleTap: () =>
+          context.read<AppDataProvider>().toggleFavorite(service.serviceId),
+      onLongPress: () => _showQuickPreview(service),
       onTap: () => _openDetail(service),
     );
   }
@@ -254,9 +314,14 @@ class _HomePageState extends State<HomePage> {
           );
 
     // Pull-to-refresh: menarik katalog ke bawah memuat ulang data API.
+    // AnimatedSwitcher memberi transisi halus saat berpindah
+    // tampilan list dan grid (animasi selain Hero, W6).
     return RefreshIndicator(
       onRefresh: () => context.read<AppDataProvider>().loadCatalog(),
-      child: catalog,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 300),
+        child: KeyedSubtree(key: ValueKey(provider.isGridView), child: catalog),
+      ),
     );
   }
 
@@ -270,6 +335,11 @@ class _HomePageState extends State<HomePage> {
           style: TextStyle(fontWeight: FontWeight.w700),
         ),
         actions: [
+          IconButton(
+            tooltip: 'Pesanan Saya',
+            onPressed: () => Navigator.pushNamed(context, AppRoutes.orders),
+            icon: const Icon(Icons.shopping_bag_outlined),
+          ),
           IconButton(
             tooltip: 'Dashboard Penjoki',
             onPressed: () =>
