@@ -1,0 +1,52 @@
+name: tugasin_2013
+description: "Aplikasi layanan jasa pengerjaan tugas akademik."
+publish_to: 'none'
+
+version: 1.1.0+2
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  http: ^1.7.0
+  provider: ^6.1.6
+  shared_preferences: ^2.5.6
+  sqflite: ^2.4.7
+  path: ^1.9.1
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Folder untuk menyimpan gambar dan logo aplikasi
+  assets:
+    - assets/images/
+
+  # Konfigurasi font Poppins
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+          weight: 400
+
+        - asset: assets/fonts/Poppins-Medium.ttf
+          weight: 500
+
+        - asset: assets/fonts/Poppins-SemiBold.ttf
+          weight: 600
+
+        - asset: assets/fonts/Poppins-Bold.ttf
+          weight: 700
