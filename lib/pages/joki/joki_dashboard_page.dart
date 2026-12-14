@@ -16,6 +16,7 @@ class JokiDashboardPage extends StatelessWidget {
           ),
         ],
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -27,20 +28,28 @@ class JokiDashboardPage extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
             ),
+
             const SizedBox(height: 8),
-            const Text('Kelola layanan dan pesananmu di sini.'),
+
+            const Text(
+              'Kelola layanan dan pesananmu di sini.',
+            ),
+
             const SizedBox(height: 24),
+
             Row(
               children: [
-                Expanded(
+                const Expanded(
                   child: _StatCard(
                     title: 'Total Pesanan',
                     value: '0',
                     icon: Icons.assignment_outlined,
                   ),
                 ),
+
                 const SizedBox(width: 12),
-                Expanded(
+
+                const Expanded(
                   child: _StatCard(
                     title: 'Rating',
                     value: '0.0',
@@ -49,39 +58,64 @@ class JokiDashboardPage extends StatelessWidget {
                 ),
               ],
             ),
+
             const SizedBox(height: 28),
+
             Text(
               'Kelola Layanan',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
             ),
+
             const SizedBox(height: 12),
+
             Card(
               child: ListTile(
                 leading: const Icon(Icons.add_circle_outline),
                 title: const Text('Tambah Jasa'),
-                subtitle: const Text('Buat layanan baru untuk pelanggan'),
+                subtitle: const Text(
+                  'Buat layanan baru untuk pelanggan',
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {},
               ),
             ),
+
             Card(
               child: ListTile(
                 leading: const Icon(Icons.edit_note),
                 title: const Text('Kelola Jasa'),
-                subtitle: const Text('Ubah atau hapus layanan'),
+                subtitle: const Text(
+                  'Ubah atau hapus layanan',
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {},
               ),
             ),
+
             Card(
               child: ListTile(
                 leading: const Icon(Icons.receipt_long_outlined),
                 title: const Text('Pesanan Masuk'),
-                subtitle: const Text('Lihat pesanan dari pelanggan'),
+                subtitle: const Text(
+                  'Lihat pesanan dari pelanggan',
+                ),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () {},
+              ),
+            ),
+
+            const SizedBox(height: 24),
+
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                icon: const Icon(Icons.arrow_back),
+                label: const Text('Kembali ke Beranda'),
               ),
             ),
           ],

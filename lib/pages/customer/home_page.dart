@@ -1,10 +1,33 @@
 
 import 'package:flutter/material.dart';
+
 import '../../core/constants/app_colors.dart';
+import '../../core/constants/app_routes.dart';
 import '../../widgets/common/app_logo.dart';
+import 'detail_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
+
+  void _openDetail(
+    BuildContext context, {
+    required String title,
+    required String category,
+    required String price,
+    required String rating,
+  }) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => DetailPage(
+          title: title,
+          category: category,
+          price: price,
+          rating: rating,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,11 +47,28 @@ class HomePage extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_none_rounded),
+            tooltip: 'Dashboard Penjoki',
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                AppRoutes.jokiDashboard,
+              );
+            },
+            icon: const Icon(Icons.work_outline),
+          ),
+          IconButton(
+            tooltip: 'Profil',
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                AppRoutes.profile,
+              );
+            },
+            icon: const Icon(Icons.person_outline_rounded),
           ),
         ],
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -40,14 +80,18 @@ class HomePage extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
             ),
+
             const SizedBox(height: 6),
+
             Text(
               'Temukan jasa akademik yang kamu butuhkan.',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AppColors.textSecondary,
                   ),
             ),
+
             const SizedBox(height: 24),
+
             TextField(
               decoration: InputDecoration(
                 hintText: 'Cari jasa atau spesialisasi...',
@@ -60,14 +104,18 @@ class HomePage extends StatelessWidget {
                 ),
               ),
             ),
+
             const SizedBox(height: 28),
+
             Text(
               'Kategori Jasa',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
             ),
+
             const SizedBox(height: 16),
+
             Wrap(
               spacing: 10,
               runSpacing: 10,
@@ -78,26 +126,50 @@ class HomePage extends StatelessWidget {
                 _CategoryChip(label: 'Matematika'),
               ],
             ),
+
             const SizedBox(height: 28),
+
             Text(
               'Rekomendasi Jasa',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
             ),
+
             const SizedBox(height: 16),
-            const _ServicePlaceholder(
+
+            _ServicePlaceholder(
               title: 'Jasa Pembuatan Aplikasi',
               category: 'Pemrograman',
               price: 'Mulai Rp50.000',
               rating: '4.9',
+              onTap: () {
+                _openDetail(
+                  context,
+                  title: 'Jasa Pembuatan Aplikasi',
+                  category: 'Pemrograman',
+                  price: 'Mulai Rp50.000',
+                  rating: '4.9',
+                );
+              },
             ),
+
             const SizedBox(height: 12),
-            const _ServicePlaceholder(
+
+            _ServicePlaceholder(
               title: 'Jasa Desain Presentasi',
               category: 'Desain',
               price: 'Mulai Rp25.000',
               rating: '4.8',
+              onTap: () {
+                _openDetail(
+                  context,
+                  title: 'Jasa Desain Presentasi',
+                  category: 'Desain',
+                  price: 'Mulai Rp25.000',
+                  rating: '4.8',
+                );
+              },
             ),
           ],
         ),
@@ -109,7 +181,9 @@ class HomePage extends StatelessWidget {
 class _CategoryChip extends StatelessWidget {
   final String label;
 
-  const _CategoryChip({required this.label});
+  const _CategoryChip({
+    required this.label,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -130,73 +204,88 @@ class _ServicePlaceholder extends StatelessWidget {
   final String category;
   final String price;
   final String rating;
+  final VoidCallback onTap;
 
   const _ServicePlaceholder({
     required this.title,
     required this.category,
     required this.price,
     required this.rating,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Container(
-              width: 64,
-              height: 64,
-              decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(
+                  color: AppColors.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.work_outline_rounded,
+                  color: AppColors.primary,
+                  size: 30,
+                ),
               ),
-              child: const Icon(
-                Icons.work_outline_rounded,
-                color: AppColors.primary,
-                size: 30,
+
+              const SizedBox(width: 14),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 4),
+
+                    Text(
+                      category,
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
+                      ),
+                    ),
+
+                    const SizedBox(height: 6),
+
+                    Text(
+                      price,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+
+              Column(
                 children: [
-                  Text(
-                    title,
-                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  const Icon(
+                    Icons.star_rounded,
+                    color: AppColors.warning,
+                    size: 20,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    category,
-                    style: const TextStyle(
-                      color: AppColors.textSecondary,
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    price,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
-                    ),
-                  ),
+                  Text(rating),
                 ],
               ),
-            ),
-            Column(
-              children: [
-                const Icon(
-                  Icons.star_rounded,
-                  color: AppColors.warning,
-                  size: 20,
-                ),
-                Text(rating),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
