@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/constants/app_routes.dart';
 import '../../providers/app_data_provider.dart';
+import '../../providers/auth_provider.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -13,10 +14,11 @@ class ProfilePage extends StatelessWidget {
     // Halaman profil membaca state bersama yang sama dengan katalog,
     // sehingga jumlah favorit selalu mengikuti perubahan di katalog.
     final favoriteCount = context.watch<AppDataProvider>().favoriteCount;
+    final user = context.watch<AuthProvider>().user;
     return Scaffold(
       appBar: AppBar(title: const Text('Profil Saya')),
 
-      body: Center(
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -30,14 +32,14 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(height: 16),
 
               Text(
-                'Nama Pengguna',
+                user?.name ?? 'Nama Pengguna',
                 style: Theme.of(context).textTheme.titleLarge
                     ?.copyWith(fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 6),
 
-              const Text('pengguna@email.com'),
+              Text(user?.email ?? 'pengguna@email.com'),
 
               const SizedBox(height: 24),
 
@@ -47,10 +49,12 @@ class ProfilePage extends StatelessWidget {
                 trailing: Icon(Icons.chevron_right),
               ),
 
-              const ListTile(
-                leading: Icon(Icons.history),
-                title: Text('Riwayat Pesanan'),
-                trailing: Icon(Icons.chevron_right),
+              ListTile(
+                leading: const Icon(Icons.history),
+                title: const Text('Pesanan Saya'),
+                subtitle: const Text('Riwayat dan status pesanan jasa'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.pushNamed(context, AppRoutes.orders),
               ),
 
               ListTile(
@@ -77,8 +81,13 @@ class ProfilePage extends StatelessWidget {
               const SizedBox(height: 12),
 
               TextButton.icon(
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, AppRoutes.login);
+                onPressed: () async {
+                  // Logout Firebase; gerbang autentikasi otomatis
+                  // menampilkan halaman login kembali.
+                  await context.read<AuthProvider>().signOut();
+                  if (context.mounted) {
+                    Navigator.popUntil(context, (route) => route.isFirst);
+                  }
                 },
                 icon: const Icon(Icons.logout),
                 label: const Text('Keluar'),
