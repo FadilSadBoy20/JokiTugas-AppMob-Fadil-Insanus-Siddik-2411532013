@@ -2,28 +2,33 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
+import '../../models/service_model.dart';
 
 class ServiceCard extends StatelessWidget {
-  final String title;
-  final String category;
-  final String price;
-  final double rating;
+  final Service service;
+  final String categoryName;
   final String seller;
-  final String imageUrl;
   final bool isGrid;
   final VoidCallback onTap;
 
   const ServiceCard({
     super.key,
-    required this.title,
-    required this.category,
-    required this.price,
-    required this.rating,
+    required this.service,
+    required this.categoryName,
     required this.seller,
-    required this.imageUrl,
     required this.isGrid,
     required this.onTap,
   });
+
+  String get _formattedPrice {
+    final price = service.price.toString();
+    final formatted = price.replaceAllMapped(
+      RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'),
+      (match) => '${match[1]}.',
+    );
+
+    return 'Rp$formatted';
+  }
 
   Widget _buildImage({
     required double width,
@@ -32,33 +37,37 @@ class ServiceCard extends StatelessWidget {
     return SizedBox(
       width: width,
       height: height,
-      child: Image.network(
-        imageUrl,
-        fit: BoxFit.cover,
-        loadingBuilder: (context, child, loadingProgress) {
-          if (loadingProgress == null) {
-            return child;
-          }
+      child: service.imageUrl.isEmpty
+          ? _imagePlaceholder()
+          : Image.network(
+              service.imageUrl,
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, progress) {
+                if (progress == null) return child;
 
-          return Container(
-            color: AppColors.background,
-            alignment: Alignment.center,
-            child: const CircularProgressIndicator(
-              strokeWidth: 2,
+                return Container(
+                  color: AppColors.background,
+                  alignment: Alignment.center,
+                  child: const CircularProgressIndicator(
+                    strokeWidth: 2,
+                  ),
+                );
+              },
+              errorBuilder: (context, error, stackTrace) {
+                return _imagePlaceholder();
+              },
             ),
-          );
-        },
-        errorBuilder: (context, error, stackTrace) {
-          return Container(
-            color: AppColors.background,
-            alignment: Alignment.center,
-            child: const Icon(
-              Icons.image_not_supported_outlined,
-              size: 36,
-              color: AppColors.textSecondary,
-            ),
-          );
-        },
+    );
+  }
+
+  Widget _imagePlaceholder() {
+    return Container(
+      color: AppColors.background,
+      alignment: Alignment.center,
+      child: const Icon(
+        Icons.image_not_supported_outlined,
+        size: 36,
+        color: AppColors.textSecondary,
       ),
     );
   }
@@ -69,7 +78,7 @@ class ServiceCard extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          category,
+          categoryName,
           style: const TextStyle(
             fontSize: 11,
             color: AppColors.primary,
@@ -78,7 +87,7 @@ class ServiceCard extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          title,
+          service.title,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
@@ -89,9 +98,7 @@ class ServiceCard extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          price,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          _formattedPrice,
           style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w700,
@@ -108,7 +115,7 @@ class ServiceCard extends StatelessWidget {
             ),
             const SizedBox(width: 3),
             Text(
-              rating.toStringAsFixed(1),
+              service.ratingAverage.toStringAsFixed(1),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,

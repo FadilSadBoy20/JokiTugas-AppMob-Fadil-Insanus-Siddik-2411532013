@@ -1,0 +1,193 @@
+
+import '../models/category_model.dart';
+import '../models/joki_model.dart';
+import '../models/service_model.dart';
+
+class SampleData {
+  SampleData._();
+
+  static const List<Category> categories = [
+    Category(
+      categoryId: 'programming',
+      name: 'Pemrograman',
+      description: 'Layanan pemrograman dan pengembangan aplikasi.',
+      icon: 'code',
+    ),
+    Category(
+      categoryId: 'mathematics',
+      name: 'Matematika',
+      description: 'Layanan matematika.',
+      icon: 'calculate',
+    ),
+    Category(
+      categoryId: 'statistics',
+      name: 'Statistika',
+      description: 'Layanan analisis statistika.',
+      icon: 'analytics',
+    ),
+    Category(
+      categoryId: 'data-science',
+      name: 'Data Science',
+      description: 'Layanan pengolahan dan analisis data.',
+      icon: 'database',
+    ),
+    Category(
+      categoryId: 'design',
+      name: 'Desain',
+      description: 'Layanan desain grafis dan UI/UX.',
+      icon: 'palette',
+    ),
+    Category(
+      categoryId: 'presentation',
+      name: 'Presentasi',
+      description: 'Layanan pembuatan presentasi.',
+      icon: 'slideshow',
+    ),
+    Category(
+      categoryId: 'writing',
+      name: 'Penulisan',
+      description: 'Layanan penulisan akademik.',
+      icon: 'edit',
+    ),
+    Category(
+      categoryId: 'foreign-language',
+      name: 'Bahasa Asing',
+      description: 'Layanan bahasa asing.',
+      icon: 'language',
+    ),
+  ];
+
+  static const List<Joki> jokis = [
+    Joki(
+      jokiId: 'sample_joki_001',
+      fullName: 'Andi Developer',
+      username: 'andidev',
+      bio: 'Spesialis pengembangan aplikasi dan Python.',
+      photoUrl: '',
+      specializationIds: ['python'],
+      ratingAverage: 4.9,
+      ratingCount: 25,
+      completedOrders: 30,
+      isActive: true,
+      joinedAt: '2026-01-01T00:00:00Z',
+    ),
+    Joki(
+      jokiId: 'sample_joki_002',
+      fullName: 'Siti Creative',
+      username: 'siticreative',
+      bio: 'Spesialis desain presentasi dan visual.',
+      photoUrl: '',
+      specializationIds: ['powerpoint'],
+      ratingAverage: 4.8,
+      ratingCount: 18,
+      completedOrders: 22,
+      isActive: true,
+      joinedAt: '2026-01-05T00:00:00Z',
+    ),
+    Joki(
+      jokiId: 'sample_joki_003',
+      fullName: 'Rizky Design',
+      username: 'rizkydesign',
+      bio: 'Spesialis UI/UX dan desain aplikasi.',
+      photoUrl: '',
+      specializationIds: ['ui-ux', 'figma'],
+      ratingAverage: 4.9,
+      ratingCount: 20,
+      completedOrders: 25,
+      isActive: true,
+      joinedAt: '2026-01-10T00:00:00Z',
+    ),
+    Joki(
+      jokiId: 'sample_joki_004',
+      fullName: 'Dina Writer',
+      username: 'dinawriter',
+      bio: 'Spesialis penulisan dan penyuntingan.',
+      photoUrl: '',
+      specializationIds: ['academic-writing'],
+      ratingAverage: 4.7,
+      ratingCount: 15,
+      completedOrders: 19,
+      isActive: true,
+      joinedAt: '2026-01-15T00:00:00Z',
+    ),
+  ];
+
+  static const List<Service> services = [
+    Service(
+      serviceId: 'srv_001',
+      jokiId: 'sample_joki_001',
+      title: 'Jasa Pembuatan Aplikasi Mobile',
+      description: 'Layanan pengembangan aplikasi mobile.',
+      categoryId: 'programming',
+      specializationIds: ['python'],
+      price: 50000,
+      priceType: 'starting_from',
+      estimatedDays: 5,
+      imageUrl:
+          'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800',
+      ratingAverage: 4.9,
+      ratingCount: 25,
+      orderCount: 30,
+      isActive: true,
+      createdAt: '2026-01-01T00:00:00Z',
+      updatedAt: '2026-01-01T00:00:00Z',
+    ),
+    Service(
+      serviceId: 'srv_002',
+      jokiId: 'sample_joki_002',
+      title: 'Jasa Desain Presentasi PowerPoint',
+      description: 'Layanan desain presentasi profesional.',
+      categoryId: 'presentation',
+      specializationIds: ['powerpoint'],
+      price: 25000,
+      priceType: 'starting_from',
+      estimatedDays: 2,
+      imageUrl:
+          'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800',
+      ratingAverage: 4.8,
+      ratingCount: 18,
+      orderCount: 22,
+      isActive: true,
+      createdAt: '2026-01-05T00:00:00Z',
+      updatedAt: '2026-01-05T00:00:00Z',
+    ),
+    Service(
+      serviceId: 'srv_003',
+      jokiId: 'sample_joki_003',
+      title: 'Jasa Desain UI/UX Aplikasi',
+      description: 'Layanan perancangan UI/UX aplikasi.',
+      categoryId: 'design',
+      specializationIds: ['ui-ux', 'figma'],
+      price: 40000,
+      priceType: 'starting_from',
+      estimatedDays: 3,
+      imageUrl:
+          'https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=800',
+      ratingAverage: 4.9,
+      ratingCount: 20,
+      orderCount: 25,
+      isActive: true,
+      createdAt: '2026-01-10T00:00:00Z',
+      updatedAt: '2026-01-10T00:00:00Z',
+    ),
+    Service(
+      serviceId: 'srv_004',
+      jokiId: 'sample_joki_004',
+      title: 'Jasa Penulisan Artikel Ilmiah',
+      description: 'Layanan penulisan dan penyuntingan artikel.',
+      categoryId: 'writing',
+      specializationIds: ['academic-writing'],
+      price: 30000,
+      priceType: 'starting_from',
+      estimatedDays: 4,
+      imageUrl:
+          'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800',
+      ratingAverage: 4.7,
+      ratingCount: 15,
+      orderCount: 19,
+      isActive: true,
+      createdAt: '2026-01-15T00:00:00Z',
+      updatedAt: '2026-01-15T00:00:00Z',
+    ),
+  ];
+}

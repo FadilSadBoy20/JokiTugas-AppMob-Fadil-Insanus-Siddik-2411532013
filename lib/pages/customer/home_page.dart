@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/app_routes.dart';
+import '../../data/sample_data.dart';
+import '../../models/service_model.dart';
+import '../../models/joki_model.dart';
 import '../../widgets/service/service_card.dart';
-import '../customer/detail_page.dart';
+import 'detail_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -15,86 +18,95 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   bool _isGridView = false;
-
   String _selectedCategory = 'Semua';
   String _searchQuery = '';
 
-  final List<String> _categories = [
-    'Semua',
-    'Pemrograman',
-    'Desain',
-    'Penulisan',
-    'Presentasi',
-  ];
+  // Filter jasa berdasarkan kategori dan pencarian.
+  List<Service> get _filteredServices {
+    return SampleData.services.where((service) {
+      // Mencari kategori berdasarkan categoryId.
+      final category = SampleData.categories.where(
+        (item) => item.categoryId == service.categoryId,
+      );
 
-  final List<Map<String, Object>> _services = [
-    {
-      'title': 'Jasa Pembuatan Aplikasi Mobile',
-      'category': 'Pemrograman',
-      'price': 'Mulai Rp50.000',
-      'rating': 4.9,
-      'seller': 'Andi Developer',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800',
-    },
-    {
-      'title': 'Jasa Desain Presentasi PowerPoint',
-      'category': 'Presentasi',
-      'price': 'Mulai Rp25.000',
-      'rating': 4.8,
-      'seller': 'Siti Creative',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800',
-    },
-    {
-      'title': 'Jasa Desain UI/UX Aplikasi',
-      'category': 'Desain',
-      'price': 'Mulai Rp40.000',
-      'rating': 4.9,
-      'seller': 'Rizky Design',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=800',
-    },
-    {
-      'title': 'Jasa Pembuatan Artikel Ilmiah',
-      'category': 'Penulisan',
-      'price': 'Mulai Rp30.000',
-      'rating': 4.7,
-      'seller': 'Dina Writer',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800',
-    },
-  ];
+      // Mengambil nama kategori jika ditemukan.
+      final categoryName = category.isNotEmpty
+          ? category.first.name
+          : 'Lainnya';
 
-  List<Map<String, Object>> get _filteredServices {
-    return _services.where((service) {
-      final title = service['title'] as String;
-      final category = service['category'] as String;
-
+      // Memeriksa kategori yang dipilih.
       final matchesCategory = _selectedCategory == 'Semua' ||
-          category == _selectedCategory;
+          categoryName == _selectedCategory;
 
-      final matchesSearch =
-          title.toLowerCase().contains(_searchQuery.toLowerCase());
+      // Memeriksa kata kunci pencarian.
+      final matchesSearch = service.title
+          .toLowerCase()
+          .contains(_searchQuery.toLowerCase());
 
-      return matchesCategory && matchesSearch;
+      // Menampilkan jasa yang sesuai.
+      return matchesCategory &&
+          matchesSearch &&
+          service.isActive;
     }).toList();
   }
 
-  void _openDetail(Map<String, Object> service) {
+  // Mengambil daftar kategori aktif.
+  List<String> get _categories {
+    return [
+      'Semua',
+      ...SampleData.categories
+          .where((category) => category.isActive)
+          .map((category) => category.name),
+    ];
+  }
+
+  // Mengambil informasi penjoki berdasarkan ID.
+  Joki _getJoki(String jokiId) {
+    return SampleData.jokis.firstWhere(
+      (joki) => joki.jokiId == jokiId,
+      orElse: () => const Joki(
+        jokiId: '',
+        fullName: 'Penjoki',
+        username: '',
+        bio: '',
+        photoUrl: '',
+        specializationIds: [],
+        ratingAverage: 0,
+        ratingCount: 0,
+        completedOrders: 0,
+        isActive: false,
+        joinedAt: '',
+      ),
+    );
+  }
+
+  // Mengambil nama kategori berdasarkan ID.
+  String _getCategoryName(String categoryId) {
+    for (final category in SampleData.categories) {
+      if (category.categoryId == categoryId) {
+        return category.name;
+      }
+    }
+
+    return 'Lainnya';
+  }
+
+  // Membuka halaman detail jasa.
+  void _openDetail(Service service) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => DetailPage(
-          title: service['title'] as String,
-          category: service['category'] as String,
-          price: service['price'] as String,
-          rating: (service['rating'] as double).toString(),
+          title: service.title,
+          category: _getCategoryName(service.categoryId),
+          price: 'Mulai Rp${service.price}',
+          rating: service.ratingAverage.toStringAsFixed(1),
         ),
       ),
     );
   }
 
+  // Widget pencarian jasa.
   Widget _buildSearchField() {
     return TextField(
       onChanged: (value) {
@@ -107,9 +119,6 @@ class _HomePageState extends State<HomePage> {
         prefixIcon: const Icon(Icons.search_rounded),
         filled: true,
         fillColor: AppColors.surface,
-        contentPadding: const EdgeInsets.symmetric(
-          vertical: 14,
-        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(
@@ -122,34 +131,27 @@ class _HomePageState extends State<HomePage> {
             color: AppColors.border,
           ),
         ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(
-            color: AppColors.primary,
-            width: 1.5,
-          ),
-        ),
       ),
     );
   }
 
+  // Widget daftar kategori.
   Widget _buildCategories() {
     return SizedBox(
       height: 42,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: _categories.length,
-        separatorBuilder: (context, index) {
-          return const SizedBox(width: 8);
-        },
+        separatorBuilder: (_, index) =>
+            const SizedBox(width: 8),
         itemBuilder: (context, index) {
           final category = _categories[index];
-          final isSelected = _selectedCategory == category;
+          final selected = _selectedCategory == category;
 
           return ChoiceChip(
             label: Text(category),
-            selected: isSelected,
-            onSelected: (selected) {
+            selected: selected,
+            onSelected: (_) {
               setState(() {
                 _selectedCategory = category;
               });
@@ -157,19 +159,11 @@ class _HomePageState extends State<HomePage> {
             selectedColor: AppColors.primary,
             backgroundColor: AppColors.surface,
             labelStyle: TextStyle(
-              color: isSelected
+              color: selected
                   ? Colors.white
                   : AppColors.textSecondary,
               fontSize: 12,
               fontWeight: FontWeight.w600,
-            ),
-            side: BorderSide(
-              color: isSelected
-                  ? AppColors.primary
-                  : AppColors.border,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20),
             ),
           );
         },
@@ -177,6 +171,7 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // Header katalog dan pengaturan tampilan.
   Widget _buildCatalogHeader() {
     return Row(
       children: [
@@ -193,9 +188,7 @@ class _HomePageState extends State<HomePage> {
         IconButton(
           tooltip: 'Tampilan List',
           onPressed: () {
-            setState(() {
-              _isGridView = false;
-            });
+            setState(() => _isGridView = false);
           },
           icon: Icon(
             Icons.view_list_rounded,
@@ -207,9 +200,7 @@ class _HomePageState extends State<HomePage> {
         IconButton(
           tooltip: 'Tampilan Grid',
           onPressed: () {
-            setState(() {
-              _isGridView = true;
-            });
+            setState(() => _isGridView = true);
           },
           icon: Icon(
             Icons.grid_view_rounded,
@@ -222,9 +213,24 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
+  // Membuat kartu jasa.
+  Widget _buildServiceCard(Service service) {
+    final joki = _getJoki(service.jokiId);
+
+    return ServiceCard(
+      service: service,
+      categoryName: _getCategoryName(service.categoryId),
+      seller: joki.fullName,
+      isGrid: _isGridView,
+      onTap: () => _openDetail(service),
+    );
+  }
+
+  // Menampilkan katalog jasa.
   Widget _buildCatalog() {
     final services = _filteredServices;
 
+    // Tampilan jika jasa tidak ditemukan.
     if (services.isEmpty) {
       return const Center(
         child: Column(
@@ -236,20 +242,13 @@ class _HomePageState extends State<HomePage> {
               color: AppColors.textSecondary,
             ),
             SizedBox(height: 12),
-            Text(
-              'Jasa tidak ditemukan',
-              style: TextStyle(
-                color: AppColors.textSecondary,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+            Text('Jasa tidak ditemukan'),
             SizedBox(height: 4),
             Text(
-              'Coba gunakan kata kunci atau kategori lain.',
-              textAlign: TextAlign.center,
+              'Coba kata kunci atau kategori lain.',
               style: TextStyle(
-                fontSize: 12,
                 color: AppColors.textSecondary,
+                fontSize: 12,
               ),
             ),
           ],
@@ -257,6 +256,7 @@ class _HomePageState extends State<HomePage> {
       );
     }
 
+    // Tampilan GridView.
     if (_isGridView) {
       return GridView.builder(
         padding: const EdgeInsets.only(bottom: 16),
@@ -269,41 +269,19 @@ class _HomePageState extends State<HomePage> {
           mainAxisExtent: 280,
         ),
         itemBuilder: (context, index) {
-          final service = services[index];
-
-          return ServiceCard(
-            title: service['title'] as String,
-            category: service['category'] as String,
-            price: service['price'] as String,
-            rating: service['rating'] as double,
-            seller: service['seller'] as String,
-            imageUrl: service['imageUrl'] as String,
-            isGrid: true,
-            onTap: () => _openDetail(service),
-          );
+          return _buildServiceCard(services[index]);
         },
       );
     }
 
+    // Tampilan ListView.
     return ListView.separated(
       padding: const EdgeInsets.only(bottom: 16),
       itemCount: services.length,
-      separatorBuilder: (context, index) {
-        return const SizedBox(height: 12);
-      },
+      separatorBuilder: (_, index) =>
+          const SizedBox(height: 12),
       itemBuilder: (context, index) {
-        final service = services[index];
-
-        return ServiceCard(
-          title: service['title'] as String,
-          category: service['category'] as String,
-          price: service['price'] as String,
-          rating: service['rating'] as double,
-          seller: service['seller'] as String,
-          imageUrl: service['imageUrl'] as String,
-          isGrid: false,
-          onTap: () => _openDetail(service),
-        );
+        return _buildServiceCard(services[index]);
       },
     );
   }
@@ -314,9 +292,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: const Text(
           'Tugasin',
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w700),
         ),
         actions: [
           IconButton(
