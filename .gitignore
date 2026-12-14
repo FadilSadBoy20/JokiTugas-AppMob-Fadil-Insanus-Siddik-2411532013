@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Signing release: keystore dan kata sandinya tidak boleh masuk Git
+*.jks
+*.keystore
+key.properties
+**/key.properties
