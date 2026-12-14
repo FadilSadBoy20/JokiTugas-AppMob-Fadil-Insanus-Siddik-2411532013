@@ -174,6 +174,45 @@ void main() {
     });
   });
 
+  test('pesanan dan ulasan diurutkan terbaru lebih dulu di aplikasi', () {
+    ServiceOrder orderAt(String id, String createdAt) => ServiceOrder(
+      orderId: id,
+      customerId: 'uid-fadil',
+      customerName: 'Fadil',
+      serviceId: 'srv_001',
+      serviceTitle: 'Jasa',
+      jokiId: 'joki_001',
+      jokiName: 'Andi',
+      price: 50000,
+      note: '',
+      status: OrderStatus.pending,
+      createdAt: createdAt,
+    );
+    final orders = sortOrdersNewestFirst([
+      orderAt('lama', '2026-12-01T00:00:00Z'),
+      orderAt('baru', '2026-12-14T00:00:00Z'),
+      orderAt('tengah', '2026-12-07T00:00:00Z'),
+    ]);
+    expect(orders.map((order) => order.orderId), ['baru', 'tengah', 'lama']);
+
+    Review reviewAt(String id, String createdAt) => Review(
+      reviewId: id,
+      orderId: 'order_1',
+      serviceId: 'srv_001',
+      jokiId: 'joki_001',
+      customerId: 'uid-fadil',
+      customerName: 'Fadil',
+      rating: 5,
+      comment: '',
+      createdAt: createdAt,
+    );
+    final reviews = sortReviewsNewestFirst([
+      reviewAt('lama', '2026-12-01T00:00:00Z'),
+      reviewAt('baru', '2026-12-14T00:00:00Z'),
+    ]);
+    expect(reviews.map((review) => review.reviewId), ['baru', 'lama']);
+  });
+
   test('tanpa konfigurasi Firebase, pesanan menjelaskan penyebabnya', () {
     final service = UnavailableOrderService();
     expect(

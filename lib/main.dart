@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/constants/app_routes.dart';
+import 'firebase_options.dart';
 import 'core/theme/app_theme.dart';
 import 'pages/auth/auth_gate.dart';
 import 'pages/auth/login_page.dart';
@@ -23,15 +24,16 @@ import 'services/order_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Firebase membutuhkan konfigurasi proyek asli
-  // (google-services.json / firebase_options.dart dari
-  // `flutterfire configure`; lihat FIREBASE_SETUP.md). Bila belum
-  // terpasang, aplikasi tetap dibuka sampai halaman login dengan
-  // pesan yang jelas, bukan crash.
+  // Konfigurasi Firebase proyek sendiri hasil `flutterfire configure`
+  // (lib/firebase_options.dart + android/app/google-services.json).
+  // Bila inisialisasi gagal, aplikasi tetap dibuka sampai halaman
+  // login dengan pesan yang jelas, bukan crash.
   AuthService authService;
   OrderService orderService;
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     authService = FirebaseAuthService();
     orderService = FirestoreOrderService();
   } catch (_) {

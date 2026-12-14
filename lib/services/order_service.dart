@@ -16,6 +16,28 @@ class OrderException implements Exception {
   String toString() => message;
 }
 
+/// Mengurutkan pesanan dari yang terbaru.
+///
+/// Pengurutan dilakukan di aplikasi, bukan dengan `orderBy` Firestore:
+/// query `where('customerId', ...)` + `orderBy('createdAt', ...)`
+/// membutuhkan composite index yang harus dibuat manual di Firebase
+/// Console, dan query gagal dengan FAILED_PRECONDITION sebelum index
+/// itu ada. Jumlah pesanan satu pengguna kecil, jadi mengurutkan
+/// daftar hasil query di sini lebih sederhana dan dapat dijelaskan.
+List<ServiceOrder> sortOrdersNewestFirst(List<ServiceOrder> orders) {
+  final sorted = List<ServiceOrder>.of(orders);
+  sorted.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  return sorted;
+}
+
+/// Mengurutkan ulasan dari yang terbaru; alasannya sama dengan
+/// [sortOrdersNewestFirst] (menghindari composite index Firestore).
+List<Review> sortReviewsNewestFirst(List<Review> reviews) {
+  final sorted = List<Review>.of(reviews);
+  sorted.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  return sorted;
+}
+
 /// Kontrak layanan pesanan dan ulasan (tahap 12).
 ///
 /// Provider dan halaman bergantung pada kontrak ini, bukan pada
@@ -72,14 +94,15 @@ class FirestoreOrderService implements OrderService {
   Stream<List<ServiceOrder>> watchOrders(String customerId) {
     return _orders
         .where('customerId', isEqualTo: customerId)
-        .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
-          (snapshot) => snapshot.docs.map((doc) {
-            final data = Map<String, dynamic>.of(doc.data());
-            data['createdAt'] = _readCreatedAt(data['createdAt']);
-            return ServiceOrder.fromMap(doc.id, data);
-          }).toList(),
+          (snapshot) => sortOrdersNewestFirst(
+            snapshot.docs.map((doc) {
+              final data = Map<String, dynamic>.of(doc.data());
+              data['createdAt'] = _readCreatedAt(data['createdAt']);
+              return ServiceOrder.fromMap(doc.id, data);
+            }).toList(),
+          ),
         );
   }
 
@@ -131,14 +154,15 @@ class FirestoreOrderService implements OrderService {
   Stream<List<Review>> watchReviewsForService(String serviceId) {
     return _reviews
         .where('serviceId', isEqualTo: serviceId)
-        .orderBy('createdAt', descending: true)
         .snapshots()
         .map(
-          (snapshot) => snapshot.docs.map((doc) {
-            final data = Map<String, dynamic>.of(doc.data());
-            data['createdAt'] = _readCreatedAt(data['createdAt']);
-            return Review.fromMap(doc.id, data);
-          }).toList(),
+          (snapshot) => sortReviewsNewestFirst(
+            snapshot.docs.map((doc) {
+              final data = Map<String, dynamic>.of(doc.data());
+              data['createdAt'] = _readCreatedAt(data['createdAt']);
+              return Review.fromMap(doc.id, data);
+            }).toList(),
+          ),
         );
   }
 

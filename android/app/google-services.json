@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1082961168459",
+    "project_id": "tugasin-2013",
+    "storage_bucket": "tugasin-2013.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1082961168459:android:f409c749f0fcd6176d25ce",
+        "android_client_info": {
+          "package_name": "dev.appmob.fadil.tugasin_2013"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPpw_XK-l_4wWkqMBhstX9gF9FjRhGJWI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
